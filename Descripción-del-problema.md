@@ -5,14 +5,18 @@ C! es un pseudo lenguaje derivado de C++, el cual necesita de un IDE para su fun
 
 # ¿Cómo funciona el IDE?
 
-añadir descripcion
+El C! IDE contiene diferentes modulos que permiten su funcionamiento, tales como el stdout,application log, RAM live view y el servidor. Para poder ejecutar codigo usa de un interprete, el cual se encarga de revisar un sintaxis y solicitar memoria en caso de ser necesario.
 
 
 Describir partes:
-* stdout:
-* application log:
-* RAM live view:
-* Servidor
+
+* stdout: este modulo permite mostrar todas las llamadas a la funcion que imprime, funciona como standard output
+
+* application log: Cuando ocurren errores, llamadas al servidor o eventos internos estos seran mostrados en este modulo. Utilizando el framework de log4cxx.
+
+* RAM live view: Mendiante este modulo se puede observar el estado de la memoria RAM a tiempo real
+
+* Servidor: La memoria RAM es administrada en una aplicacion externa que se encarga de mappear todas las variables declaradas.
 
 
 ***
@@ -24,6 +28,8 @@ Describir partes:
 El lenguaje que se utiliza para desarrollar el proyecto es C++ , además se utiliza la biblioteca  por defecto de c++, además de importar las bibliotecas externas:
 
 * Qt 
+* nlohmann/json.hpp
+* log4cxx
 
 
 
