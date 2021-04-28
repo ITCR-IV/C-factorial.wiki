@@ -22,6 +22,8 @@ La clase MainWindow es la encargada de contener todos los widgets de la interfaz
 
 El ServerManager es un singleton que permite conectarse y comunicarse con el servidor. Además, permite enviar los json al servidor para que le administre la memoria.
 
+### Funcionamiento de la clase
+
 * Conectar al servidor
 
 el método `connectSocket()` permite asignar un socket a un puerto para conectarlo al servidor. Esta conexión se realiza dentro de la misma red local. 
@@ -30,7 +32,6 @@ el método `connectSocket()` permite asignar un socket a un puerto para conectar
 
 Los métodos `listenServer()` y `sendJson(std::string jsonStr)` permiten a la clase ServerManager escuchar los mensajes del servidor y enviar los json string.
 
-### Funcionamiento de la clase
 
 ## MServer
 
@@ -72,17 +73,30 @@ El Lexer se encarga de leer el código e ir asignando tokens dependiendo de las 
 
 ### Funcionamiento de la clase
 
-* 
+* Analizador Lexico
+
+El metodo `getNextToken()` analiza cada posicion del codigo con el fin de asignar los Tokens correspondientes para que puedan ser interpretados posteriormente.
+
+* Busqueda
+
+Para identificar los diferentes tipos de datos se implementa los metodos `findString()`, `findId()`,`findNumber()`  
+
+
 ## Parser
 
 La clase Parser se encarga de formar las líneas de código y reconocer sus declaraciones 
 
 ### Funcionamiento de la clase
 
+* Eat
+
+El metodo `eat(string tokenType)` se encarga el procesamiento de tokens, Cuando el parser esta a la espera de una expresion, se llama este metodo para verificar so el siguiente token es el esperado, en caso contrario se obtiene una exepcion y el lexer avanza al siguente token.
+
 * Nueva variable
 
 Para declarar una nueva variable que no sea un "struct" se utiliza el método `declaration()` 
 
 * Resultados
+
 Para obtener el resultado de una operación aritmética se utiliza el método `return_expression()` el cual dependiendo del tipo del token que este manejando en ese momento realiza la operación aritmética correspondiente llamando al método del interpreter
 
